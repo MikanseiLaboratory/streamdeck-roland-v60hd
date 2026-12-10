@@ -1,141 +1,242 @@
 {
-  "SDKVersion": 2,
-  "Author": "Shugo Kawamura",
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.flowingspdg.roland.v60hd",
+  "Name": "V-60HD Remote",
+  "Author": "MikanseiLaboratory",
+  "Description": "V-60HD Remote puts a Roland V-60HD on your Stream Deck. Switch program and preview, run cut and auto, fire transitions and control PinP and DSK, all from one deck.\n\nKeys follow the switcher: the program key goes red and the preview key green, so the operator sees the same bus the video switcher is on. Dials on Stream Deck + handle the video fader, transition time, position and camera speed.\n\n- Program and preview source selection, with tally\n- Program, preview and AUX source selection\n- Cut, auto and transition control\n- PinP, SPLIT, DSK and composition\n- Output assignment, channel 6 input and audio\n- Memory recall and system control\n- Keys and Stream Deck + dials\n\nRequirements: a Roland V-60HD reachable over the network, Stream Deck 7.1 or later, Windows 10 or 11 (64-bit) or macOS 13 Ventura or later. The plugin only talks to your switcher on your own network and collects no data.\n\nListing artwork was created with AI assistance and edited by hand.",
+  "Version": "0.1.0.0",
+  "Icon": "images/plugin",
+  "Category": "V-60HD Remote",
+  "CategoryIcon": "images/category",
   "CodePath": "bin/plugin",
   "CodePathWin": "bin/plugin.exe",
   "CodePathMac": "bin/plugin",
-  "Description": "Roland V-60HD LAN control for Stream Deck.",
-  "Name": "Roland V-60HD [MikanseiLaboratory]",
-  "Icon": "images/plugin",
-  "Category": "Roland V-60HD [MikanseiLaboratory]",
-  "CategoryIcon": "images/plugin",
-  "UUID": "com.flowingspdg.roland.v60hd",
-  "Version": "0.0.0.0",
+  "SupportURL": "https://github.com/MikanseiLaboratory/streamdeck-roland-v60hd/issues",
+  "URL": "https://github.com/MikanseiLaboratory/streamdeck-roland-v60hd",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
   "OS": [
-    { "Platform": "windows", "MinimumVersion": "10" },
-    { "Platform": "mac", "MinimumVersion": "10.15" }
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13"
+    }
   ],
-  "Software": { "MinimumVersion": "6.4" },
   "Actions": [
     {
-      "Icon": "images/plugin",
-      "Name": "Select PGM",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "V-60HDのPGMソースを切り替える",
       "UUID": "com.flowingspdg.roland.v60hd.select.pgm",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Select PGM",
+      "Icon": "images/actions/select-pgm",
+      "Tooltip": "V-60HDのPGMソースを切り替える",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/select-pgm"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Select PRV",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "V-60HDのPST/PRVソースを切り替える",
       "UUID": "com.flowingspdg.roland.v60hd.select.pst",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Select PRV",
+      "Icon": "images/actions/select-pst",
+      "Tooltip": "V-60HDのPST/PRVソースを切り替える",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/select-pst"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Select AUX",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "V-60HDのAUXソースを切り替える",
       "UUID": "com.flowingspdg.roland.v60hd.select.aux",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Select AUX",
+      "Icon": "images/actions/select-aux",
+      "Tooltip": "V-60HDのAUXソースを切り替える",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/select-aux"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "CUT",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "CUTスイッチ",
       "UUID": "com.flowingspdg.roland.v60hd.cut",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "CUT",
+      "Icon": "images/actions/cut",
+      "Tooltip": "CUTスイッチ",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/cut"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "AUTO",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "AUTOトランジション",
       "UUID": "com.flowingspdg.roland.v60hd.auto",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "AUTO",
+      "Icon": "images/actions/auto",
+      "Tooltip": "AUTOトランジション",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/auto"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Composition",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "PinP / SPLIT / DSK / OUTPUT FADE",
       "UUID": "com.flowingspdg.roland.v60hd.composition",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Composition",
+      "Icon": "images/actions/composition",
+      "Tooltip": "PinP / SPLIT / DSK / OUTPUT FADE",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/composition"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Transition",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "トランジション種別と時間",
       "UUID": "com.flowingspdg.roland.v60hd.transition",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Transition",
+      "Icon": "images/actions/transition",
+      "Tooltip": "トランジション種別と時間",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/transition"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "PinP Position",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "PinP 1 / 2 の位置",
       "UUID": "com.flowingspdg.roland.v60hd.pinp",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "PinP Position",
+      "Icon": "images/actions/pinp",
+      "Tooltip": "PinP 1 / 2 の位置",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/pinp"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Split Position",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "SPLIT合成の位置",
       "UUID": "com.flowingspdg.roland.v60hd.split",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Split Position",
+      "Icon": "images/actions/split",
+      "Tooltip": "SPLIT合成の位置",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/split"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "DSK",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "DSKソース / キーレベル / ゲイン",
       "UUID": "com.flowingspdg.roland.v60hd.dsk",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "DSK",
+      "Icon": "images/actions/dsk",
+      "Tooltip": "DSKソース / キーレベル / ゲイン",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/dsk"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Output Assign",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "SDI / HDMI 出力バス",
       "UUID": "com.flowingspdg.roland.v60hd.output.assign",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Output Assign",
+      "Icon": "images/actions/output-assign",
+      "Tooltip": "SDI / HDMI 出力バス",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/output-assign"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Channel 6 Input",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "チャンネル6のHDMI / RGB切替",
       "UUID": "com.flowingspdg.roland.v60hd.channel6",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Channel 6 Input",
+      "Icon": "images/actions/channel6",
+      "Tooltip": "チャンネル6のHDMI / RGB切替",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/channel6"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Memory",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "プリセットメモリの読み込み",
       "UUID": "com.flowingspdg.roland.v60hd.memory",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Memory",
+      "Icon": "images/actions/memory",
+      "Tooltip": "プリセットメモリの読み込み",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/memory"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Audio",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "オーディオレベル / ミュート / ソロ",
       "UUID": "com.flowingspdg.roland.v60hd.audio",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "Audio",
+      "Icon": "images/actions/audio",
+      "Tooltip": "オーディオレベル / ミュート / ソロ",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/audio"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "System",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "HDCP / テストパターン / テストトーン",
       "UUID": "com.flowingspdg.roland.v60hd.system",
-      "PropertyInspectorPath": "propertyinspector/index.html"
+      "Name": "System",
+      "Icon": "images/actions/system",
+      "Tooltip": "HDCP / テストパターン / テストトーン",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/system"
+        }
+      ]
     }
   ]
 }
