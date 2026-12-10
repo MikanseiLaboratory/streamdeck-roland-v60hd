@@ -1,20 +1,24 @@
 [package]
 name = "streamdeck-roland-v60hd"
-version = "0.0.0"
+version = "0.1.0"
 edition = "2021"
 license = "MIT"
 authors = ["Shugo Kawamura"]
 description = "Stream Deck plugin for Roland V-60HD"
 publish = false
 
+[lib]
+name = "v60hd_plugin"
+path = "src/lib.rs"
+
 [[bin]]
 name = "plugin"
 path = "src/main.rs"
 
 [dependencies]
-futures = "0.3"
+anyhow = "1"
 roland-rs = { git = "https://github.com/FlowingSPDG/roland-rs", branch = "main", features = ["tokio"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-streamdeck-rs = "0.8"
+streamdeck-plugin = { version = "0.2", features = ["macros"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time"] }

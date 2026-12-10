@@ -311,3 +311,154 @@ mod tests {
         assert_eq!(parse_channel("hdmi:5").unwrap(), v60hd::Channel::Hdmi5);
     }
 }
+
+// ---------------------------------------------------------------- Stream Deck host
+
+use serde_json::Value;
+use streamdeck_plugin::Result as SdResult;
+use streamdeck_plugin::{streamdeck_action, ActionContext, ActionPayload, KeypadAction};
+
+use crate::settings::PiMessage;
+use crate::state::AppState;
+
+macro_rules! v60hd_action {
+    ($name:ident, $uuid:literal) => {
+        #[derive(Default)]
+        pub struct $name;
+
+        #[streamdeck_action(uuid = $uuid, settings = ActionSettings, state = AppState)]
+        impl KeypadAction for $name {
+            async fn on_will_appear(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                let settings = ctx.settings();
+                ctx.state().watch_key($uuid, &context, &settings);
+                Ok(())
+            }
+
+            async fn on_will_disappear(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                ctx.state().unwatch_key(&ctx.identity().context);
+                Ok(())
+            }
+
+            async fn on_did_receive_settings(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                let settings = ctx.settings();
+                ctx.state().watch_key($uuid, &context, &settings);
+                ctx.state().push_status(&context);
+                Ok(())
+            }
+
+            async fn on_key_down(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                let settings = ctx.settings();
+                ctx.state()
+                    .run_action($uuid, &context, &settings, Gesture::Down);
+                Ok(())
+            }
+
+            async fn on_key_up(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                let settings = ctx.settings();
+                ctx.state()
+                    .run_action($uuid, &context, &settings, Gesture::Up);
+                Ok(())
+            }
+
+            async fn on_property_inspector_did_appear(
+                &mut self,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                ctx.state().pi_opened($uuid, &context);
+                Ok(())
+            }
+
+            async fn on_property_inspector_did_disappear(
+                &mut self,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                ctx.state().pi_closed(&ctx.identity().context);
+                Ok(())
+            }
+
+            async fn on_property_inspector_message(
+                &mut self,
+                payload: &Value,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let message: PiMessage =
+                    serde_json::from_value(payload.clone()).unwrap_or(PiMessage {
+                        property_inspector: None,
+                        command: None,
+                        host: None,
+                    });
+                let context = ctx.identity().context.clone();
+                ctx.state().on_pi_message($uuid, &context, message);
+                Ok(())
+            }
+        }
+    };
+}
+
+v60hd_action!(SelectPgmAction, "com.flowingspdg.roland.v60hd.select.pgm");
+v60hd_action!(SelectPstAction, "com.flowingspdg.roland.v60hd.select.pst");
+v60hd_action!(SelectAuxAction, "com.flowingspdg.roland.v60hd.select.aux");
+v60hd_action!(CutAction, "com.flowingspdg.roland.v60hd.cut");
+v60hd_action!(AutoAction, "com.flowingspdg.roland.v60hd.auto");
+v60hd_action!(
+    CompositionAction,
+    "com.flowingspdg.roland.v60hd.composition"
+);
+v60hd_action!(TransitionAction, "com.flowingspdg.roland.v60hd.transition");
+v60hd_action!(PinpAction, "com.flowingspdg.roland.v60hd.pinp");
+v60hd_action!(SplitAction, "com.flowingspdg.roland.v60hd.split");
+v60hd_action!(DskAction, "com.flowingspdg.roland.v60hd.dsk");
+v60hd_action!(
+    OutputAssignAction,
+    "com.flowingspdg.roland.v60hd.output.assign"
+);
+v60hd_action!(Channel6Action, "com.flowingspdg.roland.v60hd.channel6");
+v60hd_action!(MemoryAction, "com.flowingspdg.roland.v60hd.memory");
+v60hd_action!(AudioAction, "com.flowingspdg.roland.v60hd.audio");
+v60hd_action!(SystemAction, "com.flowingspdg.roland.v60hd.system");
+
+/// Ensure the action registrations are linked into the binary.
+pub fn force_link() {
+    let _ = (
+        std::any::TypeId::of::<SelectPgmAction>(),
+        std::any::TypeId::of::<SelectPstAction>(),
+        std::any::TypeId::of::<SelectAuxAction>(),
+        std::any::TypeId::of::<CutAction>(),
+        std::any::TypeId::of::<AutoAction>(),
+        std::any::TypeId::of::<CompositionAction>(),
+        std::any::TypeId::of::<TransitionAction>(),
+        std::any::TypeId::of::<PinpAction>(),
+        std::any::TypeId::of::<SplitAction>(),
+        std::any::TypeId::of::<DskAction>(),
+        std::any::TypeId::of::<OutputAssignAction>(),
+        std::any::TypeId::of::<Channel6Action>(),
+        std::any::TypeId::of::<MemoryAction>(),
+        std::any::TypeId::of::<AudioAction>(),
+        std::any::TypeId::of::<SystemAction>(),
+    );
+}
