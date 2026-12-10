@@ -7,3 +7,5 @@ plugin/com.flowingspdg.roland.v60hd.sdPlugin/bin/plugin.exe
 
 tools/marketplace/node_modules
 /marketplace/build
+pi/node_modules
+

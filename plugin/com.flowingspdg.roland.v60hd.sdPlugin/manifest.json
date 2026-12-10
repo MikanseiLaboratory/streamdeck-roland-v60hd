@@ -40,7 +40,8 @@
         {
           "Image": "images/keys/select-pgm"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.select.pst",
@@ -54,7 +55,8 @@
         {
           "Image": "images/keys/select-pst"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.select.aux",
@@ -68,7 +70,8 @@
         {
           "Image": "images/keys/select-aux"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.cut",
@@ -82,7 +85,8 @@
         {
           "Image": "images/keys/cut"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.auto",
@@ -96,7 +100,8 @@
         {
           "Image": "images/keys/auto"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.composition",
@@ -110,7 +115,8 @@
         {
           "Image": "images/keys/composition"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.transition",
@@ -124,7 +130,8 @@
         {
           "Image": "images/keys/transition"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.pinp",
@@ -138,7 +145,8 @@
         {
           "Image": "images/keys/pinp"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.split",
@@ -152,7 +160,8 @@
         {
           "Image": "images/keys/split"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.dsk",
@@ -166,7 +175,8 @@
         {
           "Image": "images/keys/dsk"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.output.assign",
@@ -180,7 +190,8 @@
         {
           "Image": "images/keys/output-assign"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.channel6",
@@ -194,7 +205,8 @@
         {
           "Image": "images/keys/channel6"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.memory",
@@ -208,7 +220,8 @@
         {
           "Image": "images/keys/memory"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.audio",
@@ -222,7 +235,8 @@
         {
           "Image": "images/keys/audio"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "com.flowingspdg.roland.v60hd.system",
@@ -236,7 +250,9 @@
         {
           "Image": "images/keys/system"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     }
-  ]
+  ],
+  "PropertyInspectorPath": "propertyinspector/index.html"
 }
