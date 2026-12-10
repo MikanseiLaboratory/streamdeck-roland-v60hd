@@ -33,3 +33,7 @@ jobs:
 
       - name: Build
         run: cargo build --release
+
+      - name: Build Property Inspector
+        working-directory: pi
+        run: npm ci && npm run build
