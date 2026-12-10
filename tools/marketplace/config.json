@@ -1,0 +1,268 @@
+{
+  "uuid": "com.flowingspdg.roland.v60hd",
+  "plugin": "plugin/com.flowingspdg.roland.v60hd.sdPlugin",
+  "product": "V-60HD Remote",
+  "wordmark": [
+    "V-60HD",
+    "Remote"
+  ],
+  "accent": "#e23b3b",
+  "mark": "switch",
+  "device": "mk2",
+  "backdrops": {
+    "hero": "hero-roland.png",
+    "feature": "hero-roland.png",
+    "glow": "icon-backdrop.png"
+  },
+  "chips": [
+    "Windows",
+    "macOS",
+    "Stream Deck XL",
+    "Stream Deck +"
+  ],
+  "glyphs": {
+    "select.pgm": "program",
+    "select.pst": "preview",
+    "select.aux": "aux",
+    "cut": "cut",
+    "auto": "auto",
+    "composition": "layer",
+    "transition": "transition",
+    "pinp": "pinp",
+    "split": "split",
+    "dsk": "dsk",
+    "output.assign": "output",
+    "channel6": "input",
+    "memory": "memory",
+    "audio": "audio",
+    "system": "system"
+  },
+  "fileNames": {},
+  "thumbnail": {
+    "eyebrow": "STREAM DECK PLUGIN",
+    "subtitle": "Control a Roland V-60HD from one deck.",
+    "bullets": [
+      "Switching, transitions and keying on one deck",
+      "Keys that follow the live bus and tally",
+      "Dials for levels, position and camera speed"
+    ]
+  },
+  "deck": [
+    {
+      "glyph": "program",
+      "label": "PGM",
+      "bar": "program"
+    },
+    {
+      "glyph": "preview",
+      "label": "PRV",
+      "bar": "preview"
+    },
+    {
+      "glyph": "aux",
+      "label": "AUX",
+      "bar": null
+    },
+    {
+      "glyph": "cut",
+      "label": "CUT",
+      "bar": "amber"
+    },
+    {
+      "glyph": "auto",
+      "label": "AUTO",
+      "bar": "amber"
+    },
+    {
+      "glyph": "layer",
+      "label": "COMP",
+      "bar": null
+    },
+    {
+      "glyph": "transition",
+      "label": "TRANS",
+      "bar": null
+    },
+    {
+      "glyph": "pinp",
+      "label": "PinP",
+      "bar": null
+    },
+    {
+      "glyph": "split",
+      "label": "SPLIT",
+      "bar": null
+    },
+    {
+      "glyph": "dsk",
+      "label": "DSK",
+      "bar": null
+    },
+    {
+      "glyph": "output",
+      "label": "OUTPUT",
+      "bar": null
+    },
+    {
+      "glyph": "input",
+      "label": "CH6",
+      "bar": null
+    },
+    {
+      "glyph": "memory",
+      "label": "MEMORY",
+      "bar": null
+    },
+    {
+      "glyph": "audio",
+      "label": "AUDIO",
+      "bar": null
+    },
+    {
+      "glyph": "system",
+      "label": "SYSTEM",
+      "bar": null
+    }
+  ],
+  "gallery": [
+    {
+      "scene": "deck",
+      "slug": "live-state",
+      "backdrop": "hero",
+      "eyebrow": "LIVE STATE",
+      "title": "Switching on the deck",
+      "body": "Program, preview and keying, without a laptop.",
+      "bullets": [
+        "Red while the source is live",
+        "Green while it sits on preview",
+        "Keys follow the switcher"
+      ],
+      "footnote": "State follows the switcher, whichever operator changed it."
+    },
+    {
+      "scene": "panel",
+      "slug": "dials",
+      "backdrop": "feature",
+      "eyebrow": "STREAM DECK +",
+      "title": "Dials that read back",
+      "body": "Turn a knob, see the value.",
+      "footnote": "Levels, transition time, position and camera speed.",
+      "cells": [
+        {
+          "glyph": "fader",
+          "label": "Video fader",
+          "value": "62%",
+          "fill": 0.62
+        },
+        {
+          "glyph": "time",
+          "label": "Transition",
+          "value": "0.5 s",
+          "fill": 0.5
+        },
+        {
+          "glyph": "crosshair",
+          "label": "Position",
+          "value": "X 120 Y 80",
+          "fill": 0.4
+        },
+        {
+          "glyph": "knob",
+          "label": "Camera speed",
+          "value": "1/4",
+          "fill": 0.25
+        }
+      ]
+    },
+    {
+      "scene": "tiles",
+      "slug": "functions",
+      "backdrop": "hero",
+      "eyebrow": "EVERY FUNCTION",
+      "title": "Built for live switching",
+      "bullets": [
+        "15 actions on key and dial",
+        "Program, preview, AUX and layer",
+        "Memory, stills and camera control",
+        "Keys and Stream Deck + dials"
+      ],
+      "cells": [
+        {
+          "glyph": "program",
+          "label": "PGM",
+          "bar": "program"
+        },
+        {
+          "glyph": "preview",
+          "label": "PRV",
+          "bar": "preview"
+        },
+        {
+          "glyph": "aux",
+          "label": "AUX",
+          "bar": null
+        },
+        {
+          "glyph": "cut",
+          "label": "CUT",
+          "bar": "amber"
+        },
+        {
+          "glyph": "auto",
+          "label": "AUTO",
+          "bar": "amber"
+        },
+        {
+          "glyph": "layer",
+          "label": "COMP",
+          "bar": null
+        },
+        {
+          "glyph": "transition",
+          "label": "TRANS",
+          "bar": null
+        },
+        {
+          "glyph": "pinp",
+          "label": "PinP",
+          "bar": null
+        },
+        {
+          "glyph": "split",
+          "label": "SPLIT",
+          "bar": null
+        },
+        {
+          "glyph": "dsk",
+          "label": "DSK",
+          "bar": null
+        },
+        {
+          "glyph": "output",
+          "label": "OUTPUT",
+          "bar": null
+        },
+        {
+          "glyph": "input",
+          "label": "CH6",
+          "bar": null
+        },
+        {
+          "glyph": "memory",
+          "label": "MEMORY",
+          "bar": null
+        },
+        {
+          "glyph": "audio",
+          "label": "AUDIO",
+          "bar": null
+        },
+        {
+          "glyph": "system",
+          "label": "SYSTEM",
+          "bar": null
+        }
+      ]
+    }
+  ]
+}

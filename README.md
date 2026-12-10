@@ -20,3 +20,18 @@ Elgato Stream DeckからRoland V-60HDをLAN（TCP 8023）で操作するプラ�
 - `ACS` はファームウェア 3.02 の LAN では応答しないため、プラグインからは送りません。
 - 切断時は1s → 2s → 4s …（上限30s）で再接続します。
 - キーが画面から消えてもすぐには切断せず、約30秒のアイドル後に接続を閉じます。
+
+## Requirements
+
+- Stream Deck 7.1 or later
+- Windows 10 or 11 (64-bit), macOS 13 Ventura or later
+- Roland V-60HD reachable over the network
+
+## Icons and Marketplace assets
+
+```sh
+cd tools/marketplace && npm install
+npm run icons     # plugin, category and per-action icons, key faces
+npm run listing   # marketplace/ app icon, thumbnail and gallery
+npm run check     # manifest and asset rules
+```

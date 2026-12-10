@@ -4,3 +4,6 @@ plugin/com.flowingspdg.roland.v60hd.sdPlugin/bin/plugin.exe
 *.streamDeckPlugin
 /dist
 .DS_Store
+
+tools/marketplace/node_modules
+/marketplace/build
