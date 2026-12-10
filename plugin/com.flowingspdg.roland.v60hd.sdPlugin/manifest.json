@@ -4,7 +4,7 @@
   "Name": "V-60HD Remote",
   "Author": "MikanseiLaboratory",
   "Description": "V-60HD Remote puts a Roland V-60HD on your Stream Deck. Switch program and preview, run cut and auto, fire transitions and control PinP and DSK, all from one deck.\n\nKeys follow the switcher: the program key goes red and the preview key green, so the operator sees the same bus the video switcher is on. Dials on Stream Deck + handle the video fader, transition time, position and camera speed.\n\n- Program and preview source selection, with tally\n- Program, preview and AUX source selection\n- Cut, auto and transition control\n- PinP, SPLIT, DSK and composition\n- Output assignment, channel 6 input and audio\n- Memory recall and system control\n- Keys and Stream Deck + dials\n\nRequirements: a Roland V-60HD reachable over the network, Stream Deck 7.1 or later, Windows 10 or 11 (64-bit) or macOS 13 Ventura or later. The plugin only talks to your switcher on your own network and collects no data.\n\nListing artwork was created with AI assistance and edited by hand.",
-  "Version": "0.2.0.0",
+  "Version": "0.3.0.0",
   "Icon": "images/plugin",
   "Category": "V-60HD Remote",
   "CategoryIcon": "images/category",
