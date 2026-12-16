@@ -9,11 +9,6 @@
   "accent": "#e23b3b",
   "mark": "switch",
   "device": "mk2",
-  "backdrops": {
-    "hero": "hero-roland.png",
-    "feature": "hero-roland.png",
-    "glow": "icon-backdrop.png"
-  },
   "chips": [
     "Windows",
     "macOS",
